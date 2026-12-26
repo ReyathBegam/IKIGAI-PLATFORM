@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assessment History — Ikigai Career Discovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">Ikigai<span>Career</span></a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="assessment.html">New Assessment</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="history.html" aria-current="page">History</a>
+        <a href="profile.html">Profile</a>
+        <a href="login.html" class="btn btn-outline">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dashboard-page">
+    <div class="container">
+      <section class="dashboard-header">
+        <div>
+          <h1>Assessment History &amp; Comparison</h1>
+          <p class="text-muted">
+            Track how your Ikigai scores and career directions evolve over time.
+          </p>
+        </div>
+        <div class="dashboard-actions">
+          <a href="assessment.html" class="btn btn-primary">Take New Assessment</a>
+        </div>
+      </section>
+
+      <!-- Side-by-Side Comparison Section -->
+      <section class="card section-block" aria-label="Compare Two Assessments">
+        <h2>Compare Past Assessments</h2>
+        <p class="text-muted">Select two attempts to see how your five dimensions changed.</p>
+
+        <form id="compare-form" class="compare-controls">
+          <div class="form-group">
+            <label for="attempt-a">First Assessment</label>
+            <select id="attempt-a" name="attempt_a">
+              <option value="2">Attempt #2 — Dec 26, 2026 (84%)</option>
+              <option value="1">Attempt #1 — Oct 12, 2026 (74%)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="attempt-b">Second Assessment</label>
+            <select id="attempt-b" name="attempt_b">
+              <option value="1">Attempt #1 — Oct 12, 2026 (74%)</option>
+              <option value="2">Attempt #2 — Dec 26, 2026 (84%)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-secondary">Compare</button>
+        </form>
+
+        <!-- Comparison Results Placeholder -->
+        <div id="comparison-results" class="comparison-grid">
+          <div class="comparison-item">
+            <span>Interests</span>
+            <strong>88%</strong>
+            <small class="delta-positive">+10% vs previous</small>
+          </div>
+          <div class="comparison-item">
+            <span>Strengths</span>
+            <strong>82%</strong>
+            <small class="delta-positive">+8% vs previous</small>
+          </div>
+          <div class="comparison-item">
+            <span>Values</span>
+            <strong>85%</strong>
+            <small class="delta-positive">+5% vs previous</small>
+          </div>
+          <div class="comparison-item">
+            <span>Opportunities</span>
+            <strong>79%</strong>
+            <small class="delta-positive">+12% vs previous</small>
+          </div>
+          <div class="comparison-item">
+            <span>Directions</span>
+            <strong>86%</strong>
+            <small class="delta-positive">+15% vs previous</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- Past Assessments Table -->
+      <section class="card section-block" aria-label="Past Assessments List">
+        <h2>All Completed Assessments</h2>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Overall Score</th>
+                <th>Top Career Match</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body">
+              <tr>
+                <td>Dec 26, 2026</td>
+                <td><strong>84%</strong></td>
+                <td>Full-Stack Software Engineer</td>
+                <td class="table-actions">
+                  <a href="dashboard.html" class="btn btn-outline btn-sm">View</a>
+                  <button type="button" class="btn btn-secondary btn-sm">PDF</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Oct 12, 2026</td>
+                <td><strong>74%</strong></td>
+                <td>Data Analyst</td>
+                <td class="table-actions">
+                  <a href="dashboard.html" class="btn btn-outline btn-sm">View</a>
+                  <button type="button" class="btn btn-secondary btn-sm">PDF</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Ikigai Career Discovery Platform. Built with purpose.</p>
+    </div>
+  </footer>
+</body>
+</html>

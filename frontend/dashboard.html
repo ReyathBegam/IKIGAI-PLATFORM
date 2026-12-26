@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Ikigai Dashboard — Ikigai Career Discovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">Ikigai<span>Career</span></a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="assessment.html">New Assessment</a>
+        <a href="dashboard.html" aria-current="page">Dashboard</a>
+        <a href="history.html">History</a>
+        <a href="profile.html">Profile</a>
+        <a href="login.html" class="btn btn-outline">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dashboard-page">
+    <div class="container">
+      <!-- Dashboard Top Header & Actions -->
+      <section class="dashboard-header">
+        <div>
+          <span class="badge">Latest Assessment Result</span>
+          <h1>Your Personalized Ikigai Profile</h1>
+          <p class="text-muted">
+            Completed on <time id="assessment-date">December 26, 2026</time> &bull;
+            Overall Alignment Score: <strong id="overall-score">84%</strong>
+          </p>
+        </div>
+
+        <div class="dashboard-actions">
+          <button type="button" id="download-pdf-btn" class="btn btn-primary">
+            Download PDF Report
+          </button>
+          <a href="history.html" class="btn btn-outline">Compare Past Results</a>
+          <a href="assessment.html" class="btn btn-secondary">Retake Assessment</a>
+        </div>
+      </section>
+
+      <!-- 5-Dimension Score Summary Cards -->
+      <section class="score-grid" aria-label="Five Ikigai Dimension Scores">
+        <article class="card score-card" data-dimension="interests">
+          <h3>Interests</h3>
+          <p class="score-value" id="score-interests">88%</p>
+          <p class="text-muted">What you love</p>
+        </article>
+
+        <article class="card score-card" data-dimension="strengths">
+          <h3>Strengths</h3>
+          <p class="score-value" id="score-strengths">82%</p>
+          <p class="text-muted">What you are good at</p>
+        </article>
+
+        <article class="card score-card" data-dimension="values">
+          <h3>Values</h3>
+          <p class="score-value" id="score-values">85%</p>
+          <p class="text-muted">What matters to you</p>
+        </article>
+
+        <article class="card score-card" data-dimension="opportunities">
+          <h3>Opportunities</h3>
+          <p class="score-value" id="score-opportunities">79%</p>
+          <p class="text-muted">What the world needs</p>
+        </article>
+
+        <article class="card score-card" data-dimension="directions">
+          <h3>Directions</h3>
+          <p class="score-value" id="score-directions">86%</p>
+          <p class="text-muted">Career alignment</p>
+        </article>
+      </section>
+
+      <!-- Charts & Visualizations Section (Chart.js will render here) -->
+      <section class="charts-grid" aria-label="Ikigai Charts">
+        <article class="card chart-card">
+          <h2>Ikigai Balance Radar</h2>
+          <p class="text-muted">Visual overview of your five dimensions.</p>
+          <div class="chart-wrapper">
+            <canvas id="ikigaiRadarChart" aria-label="Ikigai Radar Chart"></canvas>
+          </div>
+        </article>
+
+        <article class="card chart-card">
+          <h2>Dimension Score Breakdown</h2>
+          <p class="text-muted">Compare your strongest pillars at a glance.</p>
+          <div class="chart-wrapper">
+            <canvas id="ikigaiBarChart" aria-label="Ikigai Bar Chart"></canvas>
+          </div>
+        </article>
+      </section>
+
+      <!-- AI-Grounded Career Recommendations -->
+      <section class="section-block" aria-label="Career Recommendations">
+        <div class="section-header-inline">
+          <h2>AI-Powered Career Recommendations</h2>
+          <p class="text-muted">Grounded in your actual assessment answers and scores.</p>
+        </div>
+
+        <div id="career-recommendations-list" class="grid-cards">
+          <article class="card career-card">
+            <div class="career-card-top">
+              <h3>Full-Stack Software Engineer</h3>
+              <span class="match-badge">91% Match</span>
+            </div>
+            <p class="career-reason">
+              <strong>Why this fits you:</strong> You showed strong interest in
+              building end-to-end systems, high analytical problem-solving scores,
+              and a desire to create practical tools people use daily.
+            </p>
+            <div class="career-meta">
+              <span><strong>Key Alignment:</strong> Interests + Strengths</span>
+            </div>
+          </article>
+
+          <article class="card career-card">
+            <div class="career-card-top">
+              <h3>AI / Machine Learning Engineer</h3>
+              <span class="match-badge">86% Match</span>
+            </div>
+            <p class="career-reason">
+              <strong>Why this fits you:</strong> Your Python foundation,
+              curiosity about intelligent applications, and value for high-impact
+              innovation align well with applied AI engineering.
+            </p>
+            <div class="career-meta">
+              <span><strong>Key Alignment:</strong> Interests + Opportunities</span>
+            </div>
+          </article>
+
+          <article class="card career-card">
+            <div class="career-card-top">
+              <h3>Product Engineer / Technical PM</h3>
+              <span class="match-badge">80% Match</span>
+            </div>
+            <p class="career-reason">
+              <strong>Why this fits you:</strong> You balance technical thinking
+              with empathy for user experience, making you a strong bridge
+              between users and engineering teams.
+            </p>
+            <div class="career-meta">
+              <span><strong>Key Alignment:</strong> Values + Directions</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Skills Gap Analysis Section -->
+      <section class="section-block" aria-label="Skills Gap Analysis">
+        <div class="card">
+          <h2>Skills Gap Analysis</h2>
+          <p class="text-muted">
+            What you already bring to the table vs. what to learn next for your top career paths.
+          </p>
+
+          <div class="skills-gap-grid">
+            <div class="skills-column">
+              <h3>Your Current Strengths</h3>
+              <ul id="current-skills-list" class="skills-list">
+                <li>Python Programming &amp; Logical Thinking</li>
+                <li>Foundational SQL &amp; Data Modeling</li>
+                <li>Self-Directed Learning &amp; Curiosity</li>
+              </ul>
+            </div>
+
+            <div class="skills-column">
+              <h3>Skills to Develop Next</h3>
+              <ul id="gap-skills-list" class="skills-list">
+                <li>Django REST APIs &amp; Authentication Security</li>
+                <li>PostgreSQL Query Optimization</li>
+                <li>Cloud Deployment &amp; Automated Testing</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Ikigai Career Discovery Platform. Built with purpose.</p>
+    </div>
+  </footer>
+<!-- Chart.js Library -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Dashboard Script -->
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

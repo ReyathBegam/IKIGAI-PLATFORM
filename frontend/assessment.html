@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ikigai Assessment — Ikigai Career Discovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">Ikigai<span>Career</span></a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="history.html">History</a>
+        <a href="profile.html">Profile</a>
+        <a href="login.html" class="btn btn-outline">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="assessment-page">
+    <div class="container assessment-container">
+      <!-- Progress Header -->
+      <section class="progress-header" aria-label="Assessment Progress">
+        <div class="progress-meta">
+          <span id="dimension-badge" class="badge">Dimension 1 of 5: Interests</span>
+          <span id="question-counter" class="progress-count">Question 1 of 10</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100">
+          <div id="progress-fill" class="progress-fill" style="width: 10%;"></div>
+        </div>
+      </section>
+
+      <!-- Question Card -->
+      <section class="card assessment-card">
+        <form id="assessment-form" novalidate>
+          <div class="question-header">
+            <h1 id="question-text">
+              When you have free time to learn or build something on your own, what draws you in the most?
+            </h1>
+            <p id="question-hint" class="question-hint">
+              Choose the option that feels most natural to you. Your answer helps shape your follow-up questions.
+            </p>
+          </div>
+
+          <!-- Multiple-Choice Options Container -->
+          <div id="mcq-container" class="options-list" role="radiogroup" aria-labelledby="question-text">
+            <label class="option-item">
+              <input type="radio" name="mcq_answer" value="analytical" />
+              <span>Solving technical puzzles, writing code, or analyzing data</span>
+            </label>
+
+            <label class="option-item">
+              <input type="radio" name="mcq_answer" value="creative" />
+              <span>Designing visuals, writing stories, or creating digital experiences</span>
+            </label>
+
+            <label class="option-item">
+              <input type="radio" name="mcq_answer" value="people" />
+              <span>Helping others, mentoring, or organizing people around a shared goal</span>
+            </label>
+
+            <label class="option-item">
+              <input type="radio" name="mcq_answer" value="strategy" />
+              <span>Building business ideas, researching markets, or planning projects</span>
+            </label>
+          </div>
+
+          <!-- Descriptive Answer Container (Shown for reflection / follow-up questions) -->
+          <div id="descriptive-container" class="form-group">
+            <label for="descriptive-answer">
+              Tell us a little more (optional here, required on reflection questions)
+            </label>
+            <textarea
+              id="descriptive-answer"
+              name="descriptive_answer"
+              rows="4"
+              placeholder="Share a specific project, hobby, or moment where you lost track of time..."
+            ></textarea>
+            <small id="char-count" class="helper-text">0 characters</small>
+          </div>
+
+          <!-- Validation Error Message -->
+          <p id="assessment-error" class="form-error" role="alert" aria-live="polite"></p>
+
+          <!-- Navigation Buttons -->
+          <div class="assessment-actions">
+            <button type="button" id="prev-btn" class="btn btn-outline">
+              &larr; Previous
+            </button>
+
+            <div class="action-group-right">
+              <button type="button" id="save-draft-btn" class="btn btn-secondary">
+                Save Progress
+              </button>
+              <button type="button" id="next-btn" class="btn btn-primary">
+                Next Question &rarr;
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/assessment.js"></script>
+</body>
+</html>

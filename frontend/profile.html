@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Profile — Ikigai Career Discovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">Ikigai<span>Career</span></a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="assessment.html">New Assessment</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="history.html">History</a>
+        <a href="profile.html" aria-current="page">Profile</a>
+        <a href="login.html" class="btn btn-outline">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dashboard-page">
+    <div class="container profile-container">
+      <section class="dashboard-header">
+        <div>
+          <h1>Personal Profile</h1>
+          <p class="text-muted">
+            Keep your background updated so your AI career recommendations stay relevant.
+          </p>
+        </div>
+      </section>
+
+      <section class="card">
+        <form id="profile-form" class="form" novalidate>
+          <div class="form-group">
+            <label for="profile-name">Full Name</label>
+            <input
+              type="text"
+              id="profile-name"
+              name="full_name"
+              value="Aarav Sharma"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="profile-email">Email Address</label>
+            <input
+              type="email"
+              id="profile-email"
+              name="email"
+              value="aarav@example.com"
+              disabled
+            />
+            <small class="helper-text">Email is linked to your login account.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="profile-education">Education / Current Role</label>
+            <input
+              type="text"
+              id="profile-education"
+              name="education"
+              value="B.E. Computer Science & Engineering Student"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="profile-skills">Current Skills (comma-separated)</label>
+            <input
+              type="text"
+              id="profile-skills"
+              name="skills"
+              value="Python, SQL, HTML, CSS, JavaScript, Django"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="profile-bio">Short Career Goal / Bio</label>
+            <textarea
+              id="profile-bio"
+              name="bio"
+              rows="4"
+              placeholder="Briefly describe what kind of work excites you..."
+            >Looking to build real-world full-stack and AI-powered applications that solve meaningful problems.</textarea>
+          </div>
+
+          <p id="profile-status" class="form-success" role="status" aria-live="polite"></p>
+
+          <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Ikigai Career Discovery Platform. Built with purpose.</p>
+    </div>
+  </footer>
+</body>
+</html>
