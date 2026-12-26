@@ -1,0 +1,19 @@
+# Virtual Environment
+venv/
+
+# Environment variables (API keys, DB passwords)
+.env
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Django local database & media
+db.sqlite3
+/media/
+/staticfiles/
+
+# VS Code & OS files
+.vscode/
+.DS_Store
+Thumbs.db
