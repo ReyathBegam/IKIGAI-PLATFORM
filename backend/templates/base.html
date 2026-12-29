@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Ikigai Career Discovery Platform{% endblock %}</title>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Main Stylesheet served by Django -->
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+</head>
+<body>
+  <!-- Shared Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="{% url 'home' %}" class="brand">Ikigai<span>Career</span></a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        {% if user.is_authenticated %}
+          <a href="/assessment/">New Assessment</a>
+          <a href="/dashboard/">Dashboard</a>
+          <a href="/history/">History</a>
+          <a href="/profile/">Profile</a>
+          <a href="/logout/" class="btn btn-outline">Logout</a>
+        {% else %}
+          <a href="{% url 'home' %}#dimensions">5 Dimensions</a>
+          <a href="{% url 'home' %}#how-it-works">How It Works</a>
+          <a href="/login/" class="btn btn-outline">Login</a>
+          <a href="/register/" class="btn btn-primary">Get Started</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page-Specific Content Goes Here -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Ikigai Career Discovery Platform. Built with purpose.</p>
+    </div>
+  </footer>
+
+  <!-- Page-Specific Scripts Go Here -->
+  {% block scripts %}{% endblock %}
+</body>
+</html>

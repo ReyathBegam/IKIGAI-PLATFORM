@@ -10,8 +10,8 @@ __pycache__/
 
 # Django local database & media
 db.sqlite3
-/media/
-/staticfiles/
+media/
+staticfiles/
 
 # VS Code & OS files
 .vscode/

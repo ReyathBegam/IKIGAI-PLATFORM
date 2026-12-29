@@ -1,0 +1,10 @@
+Django>=6.1,<6.2
+djangorestframework
+python-dotenv
+dj-database-url
+psycopg[binary]
+google-genai
+pydantic
+reportlab
+whitenoise[brotli]
+gunicorn

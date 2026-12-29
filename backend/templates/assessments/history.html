@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}Assessment History — Ikigai Career Discovery{% endblock %}
+
+{% block content %}
+<div class="dashboard-page">
+  <div class="container">
+    <section class="dashboard-header">
+      <div>
+        <h1>Assessment History &amp; Comparison</h1>
+        <p class="text-muted">
+          Track how your Ikigai scores and career directions evolve over time.
+        </p>
+      </div>
+      <div class="dashboard-actions">
+        <a href="{% url 'assessment' %}" class="btn btn-primary">Take New Assessment</a>
+      </div>
+    </section>
+
+    {% if attempts|length >= 2 %}
+    <!-- Side-by-Side Comparison Section -->
+    <section class="card section-block" aria-label="Compare Two Assessments">
+      <h2>Compare Past Assessments</h2>
+      <p class="text-muted">Select two attempts to see how your five dimensions changed.</p>
+
+      <form method="GET" action="{% url 'history' %}" class="compare-controls">
+        <div class="form-group">
+          <label for="attempt-a">First Assessment (Primary)</label>
+          <select id="attempt-a" name="attempt_a">
+            {% for item in attempts %}
+              <option value="{{ item.id }}" {% if attempt_a.id == item.id %}selected{% endif %}>
+                Attempt #{{ item.id }} — {{ item.completed_at|date:"M j, Y" }} ({{ item.overall_score }}%)
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="attempt-b">Second Assessment (Compare Against)</label>
+          <select id="attempt-b" name="attempt_b">
+            {% for item in attempts %}
+              <option value="{{ item.id }}" {% if attempt_b.id == item.id %}selected{% endif %}>
+                Attempt #{{ item.id }} — {{ item.completed_at|date:"M j, Y" }} ({{ item.overall_score }}%)
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-secondary">Compare</button>
+      </form>
+
+      <p class="text-muted" style="margin-top: 1rem;">
+        Overall Alignment: <strong>{{ attempt_a.overall_score }}%</strong> vs {{ attempt_b.overall_score }}%
+        (
+        {% if overall_delta > 0 %}
+          <span class="delta-positive">+{{ overall_delta }}%</span>
+        {% elif overall_delta < 0 %}
+          <span class="delta-negative">{{ overall_delta }}%</span>
+        {% else %}
+          <span>0%</span>
+        {% endif %}
+        )
+      </p>
+
+      <div class="comparison-grid">
+        {% for row in comparison %}
+        <div class="comparison-item">
+          <span>{{ row.label }}</span>
+          <strong>{{ row.score_a }}%</strong>
+          {% if row.delta > 0 %}
+            <small class="delta-positive">+{{ row.delta }}% vs #{{ attempt_b.id }}</small>
+          {% elif row.delta < 0 %}
+            <small class="delta-negative">{{ row.delta }}% vs #{{ attempt_b.id }}</small>
+          {% else %}
+            <small class="text-muted">No change</small>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% elif attempts|length == 1 %}
+    <section class="card section-block">
+      <h2>Compare Past Assessments</h2>
+      <p class="text-muted" style="margin-top: 0.4rem;">
+        You have 1 completed assessment so far. Take one more assessment whenever you're ready to unlock side-by-side comparison!
+      </p>
+    </section>
+    {% endif %}
+
+    <!-- Past Assessments Table -->
+    <section class="card section-block" aria-label="Past Assessments List">
+      <h2>All Completed Assessments</h2>
+      {% if attempt_rows %}
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Attempt</th>
+              <th>Date</th>
+              <th>Overall Score</th>
+              <th>Top Career Match</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in attempt_rows %}
+            <tr>
+              <td>#{{ row.attempt.id }}</td>
+              <td>{{ row.attempt.completed_at|date:"M j, Y" }}</td>
+              <td><strong>{{ row.attempt.overall_score }}%</strong></td>
+              <td>{{ row.top_career }}</td>
+              <td class="table-actions">
+                <a href="{% url 'dashboard_detail' row.attempt.id %}" class="btn btn-outline btn-sm">View</a>
+                <a href="{% url 'download_pdf' row.attempt.id %}" class="btn btn-secondary btn-sm">PDF</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        <p class="text-muted" style="margin-top: 0.75rem;">
+          No completed assessments yet. <a href="{% url 'assessment' %}">Start your first assessment</a>.
+        </p>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

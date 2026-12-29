@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Ikigai Assessment — Ikigai Career Discovery{% endblock %}
+
+{% block content %}
+<div class="assessment-page">
+  <div class="container assessment-container">
+    <!-- Progress Header -->
+    <section class="progress-header" aria-label="Assessment Progress">
+      <div class="progress-meta">
+        <span id="dimension-badge" class="badge">Loading assessment...</span>
+        <span id="question-counter" class="progress-count"></span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+        <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+      </div>
+    </section>
+
+    <!-- Question Card -->
+    <section class="card assessment-card">
+      <form id="assessment-form" novalidate>
+        {% csrf_token %}
+        <div class="question-header">
+          <h1 id="question-text">Loading questions...</h1>
+          <p id="question-hint" class="question-hint"></p>
+        </div>
+
+        <!-- Multiple-Choice Options Container -->
+        <div id="mcq-container" class="options-list" role="radiogroup" aria-labelledby="question-text"></div>
+
+        <!-- Descriptive Answer Container -->
+        <div id="descriptive-container" class="form-group">
+          <label for="descriptive-answer" id="descriptive-label">Your reflection</label>
+          <textarea
+            id="descriptive-answer"
+            name="descriptive_answer"
+            rows="4"
+            placeholder="Share your thoughts in detail..."
+          ></textarea>
+          <small id="char-count" class="helper-text">0 characters</small>
+        </div>
+
+        <!-- Validation Error Message -->
+        <p id="assessment-error" class="form-error" role="alert" aria-live="polite"></p>
+
+        <!-- Navigation Buttons -->
+        <div class="assessment-actions">
+          <button type="button" id="prev-btn" class="btn btn-outline">&larr; Previous</button>
+          <div class="action-group-right">
+            <button type="button" id="next-btn" class="btn btn-primary">Next Question &rarr;</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/assessment.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Your Ikigai Dashboard — Ikigai Career Discovery{% endblock %}
+
+{% block content %}
+<div class="dashboard-page">
+  <div class="container">
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
+      <div>
+        <span class="badge">Latest Assessment Result</span>
+        <h1>Your Personalized Ikigai Profile</h1>
+        <p class="text-muted">
+          Completed on <time>{{ attempt.completed_at|date:"F j, Y" }}</time> &bull;
+          Overall Alignment Score: <strong>{{ attempt.overall_score }}%</strong>
+        </p>
+      </div>
+
+    <div class="dashboard-actions">
+        <a href="{% url 'download_pdf' attempt.id %}" class="btn btn-primary">
+          Download PDF Report
+        </a>
+        <a href="{% url 'history' %}" class="btn btn-outline">Compare Past Results</a>
+        <a href="{% url 'assessment' %}" class="btn btn-secondary">Retake Assessment</a>
+      </div>
+    </section>
+<!-- AI Profile Summary -->
+    {% if ai_summary %}
+    <section class="card section-block" style="margin-top: 0; margin-bottom: 1.5rem;">
+      <div class="career-card-top">
+        <h2>Personalized Insight</h2>
+        <span class="badge">
+          {% if ai_source == "gemini" %}Powered by Gemini AI{% else %}Rule-Based Match{% endif %}
+        </span>
+      </div>
+      <p style="margin-top: 0.5rem;">{{ ai_summary }}</p>
+      {% if next_step %}
+        <p class="text-muted" style="margin-top: 0.75rem;">
+          <strong>Suggested 30-Day Next Step:</strong> {{ next_step }}
+        </p>
+      {% endif %}
+    </section>
+    {% endif %}
+    <!-- 5-Dimension Score Cards -->
+    <section class="score-grid" aria-label="Five Ikigai Dimension Scores">
+      <article class="card score-card" data-dimension="interests">
+        <h3>Interests</h3>
+        <p class="score-value">{{ attempt.interests_score }}%</p>
+        <p class="text-muted">What you love</p>
+      </article>
+
+      <article class="card score-card" data-dimension="strengths">
+        <h3>Strengths</h3>
+        <p class="score-value">{{ attempt.strengths_score }}%</p>
+        <p class="text-muted">What you are good at</p>
+      </article>
+
+      <article class="card score-card" data-dimension="values">
+        <h3>Values</h3>
+        <p class="score-value">{{ attempt.values_score }}%</p>
+        <p class="text-muted">What matters to you</p>
+      </article>
+
+      <article class="card score-card" data-dimension="opportunities">
+        <h3>Opportunities</h3>
+        <p class="score-value">{{ attempt.opportunities_score }}%</p>
+        <p class="text-muted">What the world needs</p>
+      </article>
+
+      <article class="card score-card" data-dimension="directions">
+        <h3>Directions</h3>
+        <p class="score-value">{{ attempt.directions_score }}%</p>
+        <p class="text-muted">Career alignment</p>
+      </article>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="charts-grid" aria-label="Ikigai Charts">
+      <article class="card chart-card">
+        <h2>Ikigai Balance Radar</h2>
+        <p class="text-muted">Visual overview of your five dimensions.</p>
+        <div class="chart-wrapper">
+          <canvas id="ikigaiRadarChart" aria-label="Ikigai Radar Chart"></canvas>
+        </div>
+      </article>
+
+      <article class="card chart-card">
+        <h2>Dimension Score Breakdown</h2>
+        <p class="text-muted">Compare your strongest pillars at a glance.</p>
+        <div class="chart-wrapper">
+          <canvas id="ikigaiBarChart" aria-label="Ikigai Bar Chart"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <!-- Career Recommendations -->
+    <section class="section-block" aria-label="Career Recommendations">
+      <div class="section-header-inline">
+        <h2>Career Recommendations</h2>
+        <p class="text-muted">Matched to your assessment responses and Ikigai scores.</p>
+      </div>
+
+      <div class="grid-cards">
+        {% for career in recommendations %}
+        <article class="card career-card">
+          <div class="career-card-top">
+            <h3>{{ career.title }}</h3>
+            <span class="match-badge">{{ career.match_score }}% Match</span>
+          </div>
+          <p class="career-reason">{{ career.reason }}</p>
+          <div class="career-meta">
+            <span><strong>Key Alignment:</strong> {{ career.key_alignment }}</span>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Skills Gap Analysis -->
+    <section class="section-block" aria-label="Skills Gap Analysis">
+      <div class="card">
+        <h2>Skills Gap Analysis</h2>
+        <p class="text-muted">
+          Comparing your profile skills against your top career match.
+        </p>
+
+        <div class="skills-gap-grid">
+          <div class="skills-column">
+            <h3>Your Current Skills</h3>
+            <ul class="skills-list">
+              {% for skill in current_skills %}
+                <li>{{ skill }}</li>
+              {% empty %}
+                <li>No skills added yet — <a href="{% url 'profile' %}">update your profile</a>.</li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          <div class="skills-column">
+            <h3>Skills to Develop Next</h3>
+            <ul class="skills-list">
+              {% for skill in gap_skills %}
+                <li>{{ skill }}</li>
+              {% empty %}
+                <li>You already cover the core skills for this path!</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Safely pass real Django scores to dashboard.js -->
+{{ chart_scores|json_script:"ikigai-scores-data" }}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

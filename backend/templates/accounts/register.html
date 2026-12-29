@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Create Account — Ikigai Career Discovery{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+  <section class="auth-card">
+    <div class="auth-header">
+      <h1>Create Your Account</h1>
+      <p>Start your 5-dimensional Ikigai career discovery journey.</p>
+    </div>
+
+    <form method="POST" class="form" novalidate>
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="full-name">Full Name</label>
+        <input type="text" id="full-name" name="full_name" placeholder="e.g., Aarav Sharma" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required />
+      </div>
+
+      <div class="form-group">
+        <label for="education">Current Role or Education</label>
+        <input type="text" id="education" name="education" placeholder="e.g., B.E. CSE Student" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="At least 8 characters" minlength="8" required />
+      </div>
+
+      <div class="form-group">
+        <label for="confirm-password">Confirm Password</label>
+        <input type="password" id="confirm-password" name="confirm_password" placeholder="Re-enter your password" minlength="8" required />
+      </div>
+
+      {% if error %}
+        <p class="form-error" role="alert">{{ error }}</p>
+      {% endif %}
+
+      <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+    </form>
+
+    <p class="auth-footer">
+      Already have an account? <a href="{% url 'login' %}">Log in here</a>
+    </p>
+  </section>
+</div>
+{% endblock %}
